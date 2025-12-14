@@ -1,0 +1,128 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{pawlowski}
+
+\title{Assignment7}
+\author{Rose Kendrick}
+\date{December 2025}
+
+\begin{document}
+
+\maketitle
+
+\section*{Question 1}
+
+To find different techniques for taking numerical derivatives, we start with a taylor expansion of the function $f(x)$ with a known value of $f(a)$.
+
+\begin{equation}
+    \sum_{n=0}^{\infty} \frac{f^{n}(a)}{n!}(x-a)^n 
+\end{equation}
+
+\begin{equation}
+    f(x) = f(a) + \frac{f'(a)}{1!}(x-a) + \frac{f''(a)}{2!}(x-a)^2 + \frac{f'''(a)}{3!}(x-a)^3+...
+\end{equation}
+
+For a known step size, h, we can modify the expansion for f(x+h) and f(x-h)
+
+\begin{equation}
+     f(x+h) = f(x) + h\frac{f'(x)}{1!} + h^2\frac{f''(x)}{2!} + h^3\frac{f'''(x)}{3!} + ...
+\end{equation}
+\begin{equation}
+     f(x-h) = f(x) - h\frac{f'(x)}{1!} + h^2\frac{f''(x)}{2!} - h^3\frac{f'''(x)}{3!} + ...
+\end{equation}
+
+\subsection{Finding Derivatives}
+\subsubsection{Second Order}
+
+Using the taylor series expansion, we can derive the second order, central differencing scheme to find the approximation for the numerical derivative $f'(x)$.
+
+\begin{equation}
+    f'(x) = \frac{f(x+h)-f(x-h)}{2h}
+\end{equation}
+
+\subsubsection{Third Order}
+
+replace $f(x-h)$ with $f(x-2h)$ in the taylor series approximation
+\begin{equation}
+     f(x-2h) = f(x) - 2h\frac{f'(x)}{1!} + 4h^2\frac{f''(x)}{2!} - 9h^3\frac{f'''(x)}{3!} + ...
+\end{equation}
+
+Using the modified expansion, we can derive the third order, central differencing scheme to find the approximation for the numerical derivative $f'(x)$.
+
+\begin{equation}
+    f'(x) = \frac{f(x-2h)-4f(x-h)+3f(x)}{2h}
+\end{equation}
+
+
+
+\section*{Question 2}
+
+To find the electric potential of many charges, I copied the file creategrid.py from serenity in ~dpawlows/Public/Phy380/assignment7 to a local directory. This is a python module that contains one function: qgrid. qgrid takes an integer, N, as an argument and fills a grid with N charges at random locations and semi-random charge values. It returns two keys: 'charges' and 'coordinates.'
+
+I modified my electric field program from assignment 6 to solve for the potential and electric field of 50 random point charges. I changed my grid to include all charges in coordinates -10:10 in the x-direction and -20:20 in the y-direction. I created a plot of the potential, figure \ref{fig:potential}, and a plot for the electric field in both the x and y directions, figure \ref{fig:Ex} and figure \ref{fig:Ey}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{potential.png}
+    \caption{Graph of potential over a grid in the xy-plane containing 50 random point charges.}
+    \label{fig:potential}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{efieldX.png}
+    \caption{Graph of electrical field in the x direction over a grid in the xy-plane containing 50 random point charges.}
+    \label{fig:Ex}
+\end{figure}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{efieldY.png}
+    \caption{Graph of electrical field in the y direction over a grid in the xy-plane containing 50 random point charges.}
+    \label{fig:Ey}
+\end{figure}
+
+
+\section*{Question 3}
+For a harmonic oscillator, the equations of motion for a damped harmonic oscillator present a set of 2 ordinary differential equations, $\frac{dy}{dt}=V$ and $\frac{dV}{dt}= -CV-\frac{k}{m}y$, where C is the damping space, $m=2$, and $k=3$. In a program called harmonic.py, I applied the Euler solver to these equations and plotted y as a function of t for each damping space, C.
+
+\begin{enumerate}
+    \item $C^2 = 0$ (No damping)
+    \item $C^2 = \frac{4k}{m} = 2.449$ (Critically damped)
+    \item $C^2 = \frac{k}{m} = 1.225$ (Underdamped)
+    \item $C^2 = \frac{10k}{m} = 3.873$ (Overdamped)
+\end{enumerate}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{harmonic.png}
+    \caption{position, y, as a function of time, t, for different damping spaces. }
+    \label{fig:harmonic}
+\end{figure}
+
+In figure \ref{fig:harmonic}, there are 4 plots of position,y, for a harmonic oscillator. Each plot has a different damping space and exhibits different behavior. For the top left plot, $C=0$, shows a harmonic oscillator with no damping action. The position as a function of time remains a sinusoidal function. The plot in the upper right is critically damped, $C=\sqrt{\frac{4k}{m}}=2.449$, and zeros the fastest without any oscillations. The bottom left plot is underdamped, $C=\sqrt{\frac{k}{m}}=1.225$, and still oscillates with shrinking peaks. The bottom left plot is overdamped, $C=\sqrt{\frac{10k}{m}}=3.873$, creating a slower decay with no oscillations. 
+
+\section*{Question 4}
+
+For question 4, I modeled the motion of a cyclist with no drag forces. I used equation $\frac{dv}{dt}=\frac{P}{mv}$ and Euler's time-stepping scheme, like in the previous problem, to solve for velocity, v, as a function of time. Then I plotted the results, shown in figure \ref{fig:bike}.
+
+\begin{enumerate}
+    \item Conditions
+    \begin{enumerate}
+        \item $v_0 = 4 $ initial velocity ($\frac{m}{s}$)
+        \item $m = 70$ mass (kg)
+        \item $P = 400$ momentum (W)
+        \item $dt = 0.01$ time step (s)
+        \item $t_0 = 0$ initial time (s)
+        \item $t_{max} = 200$ final time (s)
+    \end{enumerate}
+\end{enumerate}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\linewidth]{bikeNoDrag.png}
+    \caption{Velocity, v, as a function of time, t, for a bicycle with no drag forces.}
+    \label{fig:bike}
+\end{figure}
+
+\end{document}
